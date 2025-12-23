@@ -1,0 +1,40 @@
+{
+  "name": "@vtemian/pi-config",
+  "version": "0.1.0",
+  "description": "Extended workflow configuration for Pi coding agent - subagents, custom tools, and workflow commands",
+  "author": "Vlad Temian",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/vtemian/pi-config.git"
+  },
+  "keywords": [
+    "pi",
+    "pi-coding-agent",
+    "ai",
+    "coding-agent",
+    "workflow",
+    "subagent",
+    "claude"
+  ],
+  "bin": {
+    "pi-config": "bin/cli.js"
+  },
+  "scripts": {
+    "postinstall": "node bin/install.js"
+  },
+  "files": [
+    "bin",
+    "hooks",
+    "tools",
+    "agents",
+    "commands",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "peerDependencies": {
+    "@mariozechner/pi-coding-agent": ">=0.7.0"
+  }
+}
