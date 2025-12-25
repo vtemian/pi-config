@@ -68,27 +68,32 @@ pi
 
 ### Using Subagents
 
-Delegate tasks to specialized agents:
+The `subagent` tool delegates tasks to specialized agents. Three modes are available:
 
-```
-Use the codebase-locator to find all authentication code
-```
-
-Run agents in parallel:
-
-```
-Run in parallel:
-- codebase-locator: find all API routes
-- pattern-finder: find validation patterns
+**Single agent:**
+```json
+{ "agent": "codebase-locator", "task": "find all authentication code" }
 ```
 
-Chain agents together:
-
+**Parallel execution** (up to 8 tasks, 4 concurrent):
+```json
+{
+  "tasks": [
+    { "agent": "codebase-locator", "task": "find all API routes" },
+    { "agent": "pattern-finder", "task": "find validation patterns" }
+  ]
+}
 ```
-Use a chain:
-1. codebase-locator: find the auth module
-2. codebase-analyzer: explain how it works
-3. implementer: add OAuth support
+
+**Chained execution** (use `{previous}` to pass results):
+```json
+{
+  "chain": [
+    { "agent": "codebase-locator", "task": "find the auth module" },
+    { "agent": "codebase-analyzer", "task": "explain how {previous} works" },
+    { "agent": "implementer", "task": "based on {previous}, add OAuth support" }
+  ]
+}
 ```
 
 ### Using Workflow Commands
